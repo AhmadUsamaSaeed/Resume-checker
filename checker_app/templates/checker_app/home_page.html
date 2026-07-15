@@ -1,3 +1,89 @@
-<h1>
-    hello world
-</h1>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- This tells the browser to use UTF-8 characters -->
+    <meta charset="UTF-8">
+
+    <!-- Makes website responsive on mobile -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Browser tab title -->
+    <title>Resume Checker </title>
+
+</head>
+
+<body>
+
+    <!-- Main Heading -->
+    <h1>Resume Checker</h1>
+
+    <!--
+        method="POST"
+
+        We use POST because we are sending data
+        (job description + files) to Django.
+    -->
+    <form method="POST" enctype="multipart/form-data">
+
+        <!--
+            Django security token.
+
+            Without this,
+            Django will return 403 Forbidden.
+        -->
+        {% csrf_token %}
+
+        <h3>Job Description</h3>
+
+        <!--
+            textarea is used for long text.
+
+            input type="text"
+            is only for one line.
+
+            Job descriptions are usually
+            multiple paragraphs.
+
+            Therefore we use textarea.
+        -->
+        <textarea
+            name="job_description"
+            rows="12"
+            cols="80"
+            placeholder="Paste Job Description Here..."></textarea>
+
+        <br><br>
+
+        <h3>Upload Resume</h3>
+
+        <!--
+            accept=".pdf,.docx"
+
+            Browser will only allow
+            PDF and DOCX selection.
+
+            User can still bypass it,
+            so later Django will also validate.
+        -->
+        <inputtype="file"name="resume_file"accept=".pdf,.docx">
+        <br><br>
+        <h3>OR Upload ZIP</h3>
+
+        <input
+            type="file"
+            name="zip_file"
+            accept=".zip">
+
+        <br><br>
+
+        <button type="submit">
+            Analyze Resume
+        </button>
+
+    </form>
+
+</body>
+
+</html>
